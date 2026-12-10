@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Santa's Secret Workshop</title>
+<style>
+:root{--ink:#243b35;--muted:#71847c;--green:#1f755f;--mint:#e8f4ec;--red:#c94e4e;--gold:#e6b94f;--cream:#fffaf0;--line:#e6e9df;--shadow:0 12px 32px #24483a18}
+*{box-sizing:border-box}body{margin:0;background:#f3f6ef;color:var(--ink);font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #e4ad3e;outline-offset:3px}
+.app{max-width:1180px;margin:auto;padding:20px}.hero{position:relative;overflow:hidden;border-radius:26px;padding:26px 30px;background:linear-gradient(115deg,#174f45,#277a62 62%,#438b6c);color:white;box-shadow:var(--shadow)}
+.hero:after{content:"❄  ✦  ❄  ✧  ❄";position:absolute;right:25px;top:15px;font-size:30px;letter-spacing:15px;opacity:.28;pointer-events:none}
+.brand{font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.8;font-weight:800}.hero h1{font-size:clamp(28px,5vw,46px);margin:8px 0 5px;line-height:1.04}.hero p{margin:0;max-width:650px;color:#e3f2e8;font-size:15px}
+.progressline{display:flex;align-items:center;gap:12px;margin-top:20px}.track{height:8px;background:#ffffff35;border-radius:9px;flex:1;overflow:hidden}.track span{display:block;height:100%;width:0;background:#f5cf68;border-radius:9px;transition:width .3s}.score{font-weight:800;font-size:13px;white-space:nowrap}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.mode{border:1px solid var(--line);border-radius:16px;background:white;padding:15px;text-align:left;box-shadow:0 3px 12px #203c3010;transition:.2s;color:var(--ink)}.mode:hover{transform:translateY(-2px)}.mode.active{border:2px solid var(--green);background:#eff8f1}.mode .num{font-size:11px;color:var(--green);font-weight:900;letter-spacing:1px}.mode strong{display:block;font-size:16px;margin:5px 0}.mode small{color:var(--muted);font-size:12px}
+.panel{background:white;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);min-height:500px}.panelhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--green);font-weight:900;text-transform:uppercase}.panel h2{margin:4px 0;font-size:25px}.sub{color:var(--muted);font-size:14px;margin:0}.pill{border-radius:99px;background:#f1f5ee;padding:8px 12px;font-size:12px;font-weight:800;white-space:nowrap}
+.workshop{border-radius:18px;min-height:330px;padding:18px;background:linear-gradient(#e9f4f1 0 18%,#f8ead2 18% 22%,#e8cda4 22% 100%);position:relative;overflow:hidden;border:5px solid #d5e5dc}
+.window{position:absolute;right:18px;top:14px;width:118px;height:85px;border:7px solid #fff9e9;border-radius:10px;background:linear-gradient(#b8dce9 0 60%,#fff 60%);box-shadow:inset 0 0 0 2px #c5d9d3}.window:before{content:"";position:absolute;left:50%;height:100%;width:5px;background:#fff9e9}.window:after{content:"";position:absolute;top:50%;height:5px;width:100%;background:#fff9e9}
+.garland{position:absolute;top:0;left:0;right:0;text-align:center;color:#e0b84c;letter-spacing:13px;font-size:22px;text-shadow:0 1px #fff}
+.shelf{position:relative;z-index:1;margin:38px 130px 12px 4px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#9c6845;padding:10px 10px 13px;border-radius:8px;box-shadow:0 7px 0 #74492f}
+.shelf:after{content:"";position:absolute;bottom:-9px;left:0;right:0;height:9px;background:#74492f;border-radius:0 0 6px 6px}
+.item{border:2px solid transparent;background:#fff9ee;border-radius:12px;min-height:88px;padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);box-shadow:0 2px 4px #55351c22;transition:.15s}
+.item:hover{transform:translateY(-3px);border-color:#e5ba54}.item.selected{border-color:var(--green);background:#e8f6e9;box-shadow:0 0 0 3px #4c9a7625}
+.emoji{font-size:34px;line-height:1.15}.item small{font-size:10px;font-weight:800;text-align:center}
+.tabletop{position:relative;z-index:2;margin:26px 8px 0;background:#b77b4e;border-radius:13px;padding:12px;box-shadow:0 8px 0 #895332;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tabletop:before{content:"";position:absolute;left:8%;right:8%;top:-10px;height:13px;border-radius:8px;background:#d39a67}
+.floorlabel{position:absolute;bottom:7px;right:13px;color:#805b40;font-size:10px;font-weight:900;letter-spacing:1px}
+.feedback{margin-top:14px;border-radius:13px;padding:13px 15px;background:#f3f7f1;color:var(--ink);font-size:14px;min-height:48px}.feedback.good{background:#e6f5e9;color:#216b4f}.feedback.bad{background:#fff0e8;color:#a34b37}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}.btn{border:0;border-radius:12px;padding:11px 17px;font-weight:900;font-size:13px;background:var(--green);color:white;box-shadow:0 3px 0 #14513f}.btn:hover{filter:brightness(1.06);transform:translateY(-1px)}.btn.secondary{background:#edf3ee;color:var(--ink);box-shadow:none;border:1px solid var(--line)}.btn.gold{background:#e8b94f;color:#493b1e;box-shadow:0 3px 0 #c4932f}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.choicebar{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.choice{border:1px solid #dce5dc;border-radius:10px;background:#fff;padding:9px 13px;font-weight:900;color:#47675a}.choice.active{background:#e8f5eb;border-color:#368367;color:#1c6b53}
+.ordergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.order{border:1px solid var(--line);border-radius:17px;padding:15px;background:#fffdf8}.order h3{margin:0 0 4px;font-size:17px}.order .tag{font-size:11px;color:var(--muted);font-weight:800}.list{display:grid;gap:8px;margin:12px 0}.listrow{display:flex;align-items:center;gap:9px;background:#f7f8f3;padding:9px 10px;border-radius:10px;font-size:14px}.listrow input{accent-color:var(--green);width:17px;height:17px}.speech{background:#edf6f1;border-radius:13px;padding:12px;margin-top:12px;font-size:14px}.speech b{color:#1d6e55}.inventory{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.stock{background:#fff;border:1px solid var(--line);padding:7px 10px;border-radius:10px;font-size:12px;font-weight:800}
+.lettergrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.letter{border:1px solid #e5dfce;background:#fffdf7;border-radius:16px;padding:15px;position:relative}.letter:before{content:"✉";position:absolute;right:13px;top:8px;font-size:25px;opacity:.2}.letter h3{margin:0 0 8px}.letter p{font-size:14px;line-height:1.55;margin:5px 0}.letter .from{font-size:11px;font-weight:900;color:#a66b36;text-transform:uppercase;letter-spacing:1px}.matcharea{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.matchcol h3{font-size:14px;margin:0 0 8px}.matchcard{width:100%;text-align:left;border:2px solid var(--line);border-radius:13px;padding:11px;background:#fff;margin-bottom:8px;color:var(--ink)}.matchcard.active{border-color:#33836a;background:#edf7ef}.matchcard.done{border-color:#a9d2b6;background:#f0f8ef}.matchcard strong{display:block;font-size:13px}.matchcard small{display:block;color:var(--muted);margin-top:3px}
+footer{text-align:center;color:#89968e;font-size:11px;padding:18px}
+@media(max-width:700px){.app{padding:10px}.hero{padding:22px 18px}.modes{gap:7px}.mode{padding:10px}.mode strong{font-size:13px}.mode small{font-size:10px}.panel{padding:14px}.panelhead{display:block}.pill{display:inline-block;margin-top:8px}.shelf{margin-right:0;margin-top:100px;grid-template-columns:repeat(4,1fr)}.window{right:12px}.tabletop{grid-template-columns:repeat(4,1fr)}.item{min-height:72px}.emoji{font-size:28px}.ordergrid,.lettergrid,.matcharea{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="app">
+<header class="hero"><div class="brand">A little Christmas English adventure</div><h1>🎄 Santa’s Secret Workshop</h1><p>Help the elves prepare the presents, check the toy shelves and deliver every gift to the right child!</p><div class="progressline"><div class="track"><span id="progress"></span></div><div class="score" id="score">⭐ 0 stars</div></div></header>
+<nav class="modes" aria-label="Game modes">
+<button class="mode active" data-mode="1"><span class="num">MODE 01</span><strong>🧸 The Toy Workshop</strong><small>This · That · These · Those</small></button>
+<button class="mode" data-mode="2"><span class="num">MODE 02</span><strong>🎁 Pack the Presents</strong><small>A · An · Some · Any</small></button>
+<button class="mode" data-mode="3"><span class="num">MODE 03</span><strong>✉️ Who Gets This Present?</strong><small>Read · Match · Deliver</small></button>
+</nav>
+<section class="panel" id="game"></section>
+<footer>Made with ✦ for little English learners · Santa’s Secret Workshop</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);let stars=0,mode=1,selectedToy=null,checks={},letterPick=null,matches={};
+const toys=[
+{name:'teddy bear',emoji:'🧸',number:'one',where:'near'},
+{name:'doll',emoji:'🎎',number:'one',where:'near'},
+{name:'toy car',emoji:'🚗',number:'one',where:'near'},
+{name:'ball',emoji:'⚽',number:'one',where:'near'},
+{name:'toy train',emoji:'🚂',number:'one',where:'far'},
+{name:'kite',emoji:'🪁',number:'one',where:'far'},
+{name:'robot',emoji:'🤖',number:'one',where:'far'},
+{name:'puppets',emoji:'🪆',number:'many',where:'far'},
+{name:'toy buses',emoji:'🚌',number:'many',where:'far'},
+{name:'baby dolls',emoji:'👶',number:'many',where:'near'},
+{name:'toy planes',emoji:'✈️',number:'many',where:'near'},
+{name:'balls',emoji:'🏀',number:'many',where:'far'}
+];
+const stock=[
+{ id:'doll',name:'dolls',emoji:'🎎',qty:2,unit:'count'},
+{ id:'elephant',name:'elephants',emoji:'🐘',qty:1,unit:'count'},
+{ id:'orange',name:'oranges',emoji:'🍊',qty:3,unit:'count'},
+{ id:'juice',name:'juice',emoji:'🧃',qty:2,unit:'mass'},
+{ id:'milk',name:'milk',emoji:'🥛',qty:1,unit:'mass'},
+{ id:'baby',name:'baby dolls',emoji:'👶',qty:3,unit:'count'},
+{ id:'bus',name:'toy buses',emoji:'🚌',qty:2,unit:'count'},
+{ id:'box',name:'boxes of crayons',emoji:'🖍️',qty:4,unit:'count'},
+{ id:'sweet',name:'sweets',emoji:'🍬',qty:6,unit:'count'},
+{ id:'teddy',name:'teddy bears',emoji:'🧸',qty:1,unit:'count'}
+];
+const orders=[
+{title:'Mia’s present',items:[['doll',1,'a doll'],['juice',1,'some juice'],['baby',2,'two baby dolls'],['sweet',3,'some sweets']]},
+{title:'Tom’s present',items:[['elephant',1,'an elephant'],['bus',2,'two toy buses'],['milk',1,'some milk'],['box',2,'two boxes of crayons']]},
+{title:'Lily’s present',items:[['orange',1,'an orange'],['teddy',1,'a teddy bear'],['baby',1,'a baby doll'],['juice',1,'some juice']]},
+{title:'Ben’s present',items:[['doll',1,'a doll'],['bus',1,'a toy bus'],['sweet',4,'some sweets'],['box',1,'a box of crayons']]}
+];
+const letters=[
+{child:'Mia',text:'Dear Santa,\nI would like a doll, two baby dolls and some juice. I love sweets, too!\nLove, Mia',box:0},
+{child:'Tom',text:'Dear Santa,\nCan I have an elephant, two toy buses and some milk? I also need two boxes of crayons.\nFrom, Tom',box:1},
+{child:'Lily',text:'Dear Santa,\nI would love an orange, a teddy bear, a baby doll and some juice.\nLove, Lily',box:2},
+{child:'Ben',text:'Dear Santa,\nPlease bring me a doll, a toy bus, some sweets and a box of crayons.\nThank you! Ben',box:3}
+];
+function addStar(){stars++;$('#score').text('⭐ '+stars+' '+(stars===1?'star':'stars'));$('#progress').style.width=Math.min(100,stars*8)+'%'}
+function setMode(n){mode=n;document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',+b.dataset.mode===n));render()}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(+b.dataset.mode)));
+function render(){if(mode===1)renderOne();if(mode===2)renderTwo();if(mode===3)renderThree()}
+function renderOne(){
+$('#game').innerHTML=`<div class="panelhead"><div><div class="eyebrow">Mode 01 · Look around</div><h2>The Toy Workshop</h2><p class="sub">Choose a toy. Look carefully: is it near you or far away? Is it one toy or more than one?</p></div><span class="pill">🧸 12 toys to explore</span></div>
+<div class="workshop"><div class="garland">✦ ❄ ✦ ❄ ✦ ❄ ✦</div><div class="window"></div><div class="shelf" id="shelf"></div><div class="tabletop" id="table"></div><div class="floorlabel">ELF’S WORKSHOP</div></div>
+<div class="feedback" id="onefeedback">👆 Choose any toy and say a sentence with <b>this, that, these</b> or <b>those</b>.</div>
+<div class="actions"><button class="btn" id="reveal">Check my sentence</button><button class="btn secondary" id="nexttoy">Surprise me ✨</button></div>`;
+const draw=(where)=>toys.filter(t=>t.where===where).map((t)=>`<button class="item ${selectedToy===t.name?'selected':''}" data-toy="${t.name}" aria-label="${t.name}"><span class="emoji">${t.emoji}</span><small>${t.name}</small></button>`).join('');
+$('#shelf').innerHTML=draw('far');$('#table').innerHTML=draw('near');
+document.querySelectorAll('[data-toy]').forEach(b=>b.onclick=()=>{selectedToy=b.dataset.toy;renderOne()});
+$('#reveal').onclick=()=>{if(!selectedToy){$('#onefeedback').textContent='Choose a toy first!';return}const t=toys.find(x=>x.name===selectedToy);const word=t.where==='near'?(t.number==='one'?'This':'These'):(t.number==='one'?'That':'Those');$('#onefeedback').className='feedback good';$('#onefeedback').innerHTML='✨ Great! Say: <b>'+word+' '+t.name+'.</b> '+(t.where==='near'?'It is near you.':'It is over there.')+' '+(t.number==='one'?'Use the singular form.':'Use the plural form.');addStar()};
+$('#nexttoy').onclick=()=>{selectedToy=toys[Math.floor(Math.random()*toys.length)].name;renderOne();$('#onefeedback').textContent='✨ Surprise! Find the highlighted toy and say the sentence.'}
+}
+function renderTwo(){
+$('#game').innerHTML=`<div class="panelhead"><div><div class="eyebrow">Mode 02 · Elf’s stockroom</div><h2>Pack the Presents</h2><p class="sub">Read the list on each box. Ask the elf if we have the things we need. Tick the items after you ask!</p></div><span class="pill">📦 4 gift orders</span></div>
+<div class="ordergrid" id="orders"></div><div class="speech" id="speech">🧝 <b>Elf:</b> Ask me about the things on your list! Remember: <i>a</i>, <i>an</i> or <i>any</i>?</div>
+<div class="inventory"><b style="width:100%;font-size:12px">WHAT’S ON THE SHELVES?</b>${stock.map(s=>'<span class="stock">'+s.emoji+' '+s.qty+' × '+s.name+'</span>').join('')}</div>
+<div class="feedback" id="twofeedback">💡 Try asking: <b>Have we got a doll?</b> · <b>Have we got any juice?</b></div>
+<div class="actions"><button class="btn" id="checkorder">Check this box</button><button class="btn secondary" id="resetorder">Reset ticks</button></div>`;
+$('#orders').innerHTML=orders.map((o,i)=>`<article class="order"><div class="tag">GIFT BOX 0${i+1}</div><h3>${o.title}</h3><div class="list">${o.items.map((it,j)=>{const s=stock.find(x=>x.id===it[0]);return `<label class="listrow"><input type="checkbox" data-order="${i}" data-item="${j}" ${checks[i+'-'+j]?'checked':''}><span>${s.emoji}</span><span>${it[2]}</span></label>`}).join('')}</div><button class="btn secondary ask" data-ask="${i}">Ask about this box 💬</button></article>`).join('');
+document.querySelectorAll('[data-order]').forEach(c=>c.onchange=()=>{checks[c.dataset.order+'-'+c.dataset.item]=c.checked});
+document.querySelectorAll('[data-ask]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ask;const it=orders[i].items.find(x=>!checks[i+'-'+orders[i].items.indexOf(x)] )||orders[i].items[0];const s=stock.find(x=>x.id===it[0]);let q;if(it[0]==='juice'||it[0]==='milk')q='Have we got any '+s.name+'?';else if(it[1]===1)q='Have we got '+( /^[aeiou]/.test(s.id==='elephant'?'elephant':s.id==='orange'?'orange':s.id==='box'?'box':s.id==='bus'?'bus':s.id==='doll'?'doll':s.id==='teddy'?'teddy bear':'baby doll')?'an ':'a ')+ (s.id==='bus'?'toy bus':s.id==='box'?'box of crayons':s.id==='teddy'?'teddy bear':s.id==='baby'?'baby doll':s.id==='elephant'?'elephant':s.id==='orange'?'orange':s.id);else q='Have we got any '+s.name+'?';$('#speech').innerHTML='🧒 <b>You:</b> “'+q+'”<br>🧝 <b>Elf:</b> “'+(s.qty>=it[1]?'Yes, we have!':'No, we haven’t.')+'”';});
+$('#checkorder').onclick=()=>{let complete=orders.every((o,i)=>o.items.every((it,j)=>checks[i+'-'+j]));$('#twofeedback').className='feedback '+(complete?'good':'bad');$('#twofeedback').textContent=complete?'🎉 All the gift lists are ticked! The presents are ready!':'Check all four boxes. Have you asked about every item and ticked the list?';if(complete)addStar()};
+$('#resetorder').onclick=()=>{checks={};renderTwo()}
+}
+function renderThree(){
+$('#game').innerHTML=`<div class="panelhead"><div><div class="eyebrow">Mode 03 · Last job before Christmas</div><h2>Who Gets This Present?</h2><p class="sub">Read the children’s letters. Match each letter to the gift box with exactly the things they asked for.</p></div><span class="pill">✉️ 4 letters · 4 boxes</span></div>
+<div class="lettergrid">${letters.map((l,i)=>`<article class="letter"><div class="from">Letter 0${i+1}</div><h3>For Santa 🎅</h3><p>${l.text.replaceAll('\n','<br>')}</p><button class="btn secondary pickletter" data-letter="${i}">${matches[i]!==undefined?'Letter matched ✓':'Choose this letter'}</button></article>`).join('')}</div>
+<div class="matcharea"><div class="matchcol"><h3>✉️ SELECTED LETTER</h3><div class="feedback" id="selectedletter">Choose a letter above.</div></div><div class="matchcol"><h3>🎁 GIFT BOXES</h3>${orders.map((o,i)=>`<button class="matchcard" data-box="${i}"><strong>📦 Gift box 0${i+1}</strong><small>${o.items.map(it=>it[2]).join(' · ')}</small></button>`).join('')}</div></div>
+<div class="feedback" id="threefeedback">Select a letter, then choose the box that belongs to that child.</div>
+<div class="actions"><button class="btn" id="finish">Check all matches</button><button class="btn secondary" id="restart">Start again</button></div>`;
+document.querySelectorAll('[data-letter]').forEach(b=>b.onclick=()=>{letterPick=+b.dataset.letter;$('#selectedletter').innerHTML='<b>'+letters[letterPick].child+'’s letter</b><br>'+letters[letterPick].text.replaceAll('\n','<br>');document.querySelectorAll('[data-letter]').forEach(x=>x.classList.toggle('active',+x.dataset.letter===letterPick))});
+document.querySelectorAll('[data-box]').forEach(b=>b.onclick=()=>{if(letterPick===null){$('#threefeedback').textContent='Choose a letter first!';return}const box=+b.dataset.box;if(letters[letterPick].box===box){matches[letterPick]=box;b.classList.add('done');$('#threefeedback').className='feedback good';$('#threefeedback').textContent='🎉 Correct! '+letters[letterPick].child+' gets gift box 0'+(box+1)+'.';addStar();letterPick=null;renderThree()}else{$('#threefeedback').className='feedback bad';$('#threefeedback').textContent='Not quite! Read the letter again and check every item in the box.'}});
+$('#finish').onclick=()=>{const ok=letters.every((l,i)=>matches[i]===l.box);$('#threefeedback').className='feedback '+(ok?'good':'bad');$('#threefeedback').textContent=ok?'🎄 Perfect! Every present has the right name. Santa is ready to go!':'Some letters still need matching. Check the contents carefully.';if(ok)addStar()};
+$('#restart').onclick=()=>{matches={};letterPick=null;renderThree()}
+}
+render();
+</script></body></html>
