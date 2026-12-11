@@ -1,21 +1,11 @@
-# Santa’s Secret Workshop 🎄
+# Santa’s Secret Workshop
 
-A Christmas English game for young learners, designed around Spotlight 3 language.
+A Christmas game for pupils revising Spotlight 3, Part 1. Open [the game](https://shkoala.github.io/Christmas/) and choose a room.
 
-## Game modes
+| Room | Practice |
+| --- | --- |
+| The Toy Workshop | Name the toys and choose **this**, **that**, **these** or **those**. |
+| Pack the Presents | Ask what the workshop has got, then use the illustrated stock list to answer with **a**, **an**, **some** or **any**. |
+| Santa’s Post Room | Read four letters and inspect the parcels to find the right match. |
 
-1. **The Toy Workshop** — practise *this / that / these / those* with toys placed on the table and shelves.
-2. **Pack the Presents** — practise *a / an / any* and countable/uncountable nouns while asking the elf about the stock.
-3. **Who Gets This Present?** — read children’s letters, inspect gift boxes and match each letter to the correct present.
-
-## Artwork
-
-The game uses its own local artwork. `assets/toy-sprites.webp` is a transparent 4×4 sprite sheet containing 16 individually addressable illustrated toys and items. Other local illustrations include the workshop, elf, gift box and letter SVGs.
-
-## Run locally
-
-Open `index.html` in a modern browser. No build step or external libraries are required.
-
-## GitHub Pages
-
-The published game is at https://shkoala.github.io/Christmas/.
+The game runs locally by opening `index.html`. It also runs on GitHub Pages from the repository root. The JavaScript, styles and illustrations are included in the repository. Each room can be restarted during a lesson.
